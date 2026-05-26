@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DING FEIFAN PORTFOLIO</title>
+  <style>
+    :root {
+      --paper: #f7f3ea;
+      --paper-2: #f0eadf;
+      --ink: #1f1f1f;
+      --muted: #77736b;
+      --line: rgba(31, 31, 31, 0.16);
+      --line-strong: rgba(31, 31, 31, 0.34);
+      --blue: #6f8faf;
+      --blue-soft: #dce6ec;
+      --panel: #fbf8f0;
+      --white: #fffaf2;
+      --shadow: 0 24px 60px rgba(31, 31, 31, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,0.55) 0 8%, transparent 21%),
+        radial-gradient(circle at 76% 34%, rgba(214,204,188,0.32) 0 4%, transparent 19%),
+        radial-gradient(circle at 42% 88%, rgba(128,116,96,0.10) 0 3%, transparent 18%),
+        linear-gradient(118deg, transparent 0 36%, rgba(120,108,90,0.075) 37%, transparent 39% 100%),
+        linear-gradient(72deg, transparent 0 61%, rgba(255,255,255,0.46) 62%, transparent 64% 100%),
+        linear-gradient(rgba(31,31,31,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,31,31,0.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, auto, auto, 100% 100%, 100% 100%, 72px 72px, 72px 72px, auto;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(31,31,31,0.018) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 5px);
+      mix-blend-mode: multiply;
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      height: 72px;
+      padding: 0 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 243, 234, 0.76);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      letter-spacing: 0.13em;
+      font-weight: 650;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+    }
+
+    .logo-mark span {
+      transform: translateY(-1px);
+      font-size: 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav button {
+      position: relative;
+      color: var(--muted);
+      padding: 8px 0;
+      transition: color 180ms ease;
+    }
+
+    .nav button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 1px;
+      background: var(--ink);
+      transition: width 220ms ease;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      color: var(--ink);
+    }
+
+    .nav button:hover::after,
+    .nav button.active::after {
+      width: 100%;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 72px;
+    }
+
+    .page.active {
+      display: block;
+      animation: pageIn 520ms ease both;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home {
+      min-height: 100vh;
+      padding: 108px 42px 34px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 34px;
+    }
+
+    .work-ticker {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: rgba(255, 250, 242, 0.48);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      margin: 0 0 0 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ticker-head span:last-child {
+      color: var(--ink);
+    }
+
+    .ticker-track-wrap {
+      overflow: hidden;
+      padding: 18px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: tickerMove 34s linear infinite;
+    }
+
+    .ticker-track-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .work-chip {
+      width: 260px;
+      min-height: 96px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
+    }
+
+    .chip-thumb img,
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.92) contrast(0.96);
+      transition: transform 280ms ease, filter 280ms ease;
+    }
+
+    .work-chip:hover .chip-thumb img,
+    .project-card:hover .project-image img {
+      transform: scale(1.035);
+      filter: saturate(1) contrast(1);
+    }
+
+    .work-chip:hover {
+      transform: translateY(-4px);
+      background: var(--white);
+      border-color: rgba(31,31,31,0.58);
+    }
+
+    .chip-thumb {
+      border-right: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(111,143,175,0.18), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(31,31,31,0.06) 0 1px, transparent 1px 11px),
+        var(--paper-2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+    }
+
+    .chip-thumb span {
+      padding: 12px;
+    }
+
+    .chip-info {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-title {
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 620;
+      letter-spacing: -0.02em;
+    }
+
+    .chip-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-main {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .sketch-doodle {
+      position: absolute;
+      pointer-events: none;
+      color: var(--blue);
+      opacity: 0.68;
+      overflow: visible;
+      z-index: 0;
+    }
+
+    .sketch-doodle path,
+    .sketch-doodle circle,
+    .sketch-doodle line,
+    .sketch-doodle polyline {
+      vector-effect: non-scaling-stroke;
+    }
+
+    .doodle-arrow {
+      right: 34%;
+      top: -16px;
+      width: 112px;
+      height: 78px;
+      transform: rotate(-6deg);
+    }
+
+    .doodle-star {
+      left: 2%;
+      bottom: 4%;
+      width: 64px;
+      height: 64px;
+      color: #9c8f78;
+      opacity: 0.5;
+    }
+
+    .doodle-note {
+      right: 3%;
+      bottom: 12%;
+      width: 92px;
+      height: 92px;
+      color: #8ba6b8;
+      opacity: 0.56;
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      z-index: 1;
+      animation: titleRise 700ms ease both;
+    }
+
+    @keyframes titleRise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .hero-title {
+      font-size: clamp(58px, 10vw, 148px);
+      line-height: 0.88;
+      font-weight: 760;
+      letter-spacing: -0.075em;
+      max-width: 960px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-copy {
+      align-self: stretch;
+      border-left: 1px solid var(--line-strong);
+      padding-left: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .role {
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .intro {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--muted);
+      max-width: 430px;
+    }
+
+    .intro-cn {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #58554f;
+      max-width: 430px;
+    }
+
+    .index-meta {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .index-meta div {
+      background: rgba(255,250,242,0.58);
+      padding: 15px;
+    }
+
+    .index-meta b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .index-meta p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .key-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--ink);
+      min-height: 156px;
+      background: var(--ink);
+    }
+
+    .key-button {
+      position: relative;
+      padding: 24px 24px 22px;
+      background: var(--panel);
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      min-height: 156px;
+      overflow: hidden;
+      transition: transform 220ms ease, background 220ms ease;
+    }
+
+    .key-button:last-child {
+      border-right: 0;
+    }
+
+    .key-button::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 18px;
+      height: 1px;
+      background: rgba(31,31,31,0.24);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms ease;
+    }
+
+    .key-button:hover {
+      transform: translateY(-7px);
+      background: var(--blue-soft);
+      z-index: 2;
+    }
+
+    .key-button:hover::before {
+      transform: scaleX(1);
+    }
+
+    .key-label {
+      font-size: clamp(24px, 3.2vw, 46px);
+      font-weight: 740;
+      letter-spacing: -0.06em;
+    }
+
+    .key-desc {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 220ms ease, transform 220ms ease;
+      font-size: 13px;
+      color: #4b565e;
+      line-height: 1.5;
+    }
+
+    .key-button:hover .key-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .key-index {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+    }
+
+    .content-page {
+      padding: 128px 42px 72px;
+    }
+
+    .page-header {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.7fr) 1.3fr;
+      gap: 54px;
+      align-items: end;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 34px;
+      margin-bottom: 34px;
+    }
+
+    .page-no {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: clamp(52px, 8vw, 116px);
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+      font-weight: 760;
+    }
+
+    .page-lead {
+      font-size: 17px;
+      line-height: 1.78;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,250,242,0.66);
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+
+    .project-image {
+      position: relative;
+      height: 230px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(111,143,175,0.2), transparent 60%),
+        linear-gradient(90deg, transparent 0 28%, rgba(31,31,31,0.04) 28% 29%, transparent 29% 100%),
+        repeating-linear-gradient(0deg, rgba(31,31,31,0.045) 0 1px, transparent 1px 12px),
+        var(--paper-2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+
+    .project-image span {
+      position: relative;
+      z-index: 2;
+      margin: 18px;
+      padding: 7px 9px;
+      background: rgba(247, 243, 234, 0.82);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .project-image.has-img {
+      background: var(--paper-2);
+    }
+
+    .project-image.has-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(247,243,234,0.62));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .project-body h3 {
+      font-size: 30px;
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 14px;
+      max-width: 460px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      max-width: 210px;
+    }
+
+    .tag {
+      border: 1px solid var(--line-strong);
+      padding: 7px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel);
+      white-space: nowrap;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+
+    .about-panel {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,250,242,0.66);
+      padding: 30px;
+      min-height: 260px;
+    }
+    .profile-card {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .profile-photo {
+      position: relative;
+      width: 148px;
+      height: 196px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(135deg, rgba(111,143,175,0.16), transparent 62%),
+        var(--paper-2);
+      overflow: hidden;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: saturate(0.92) contrast(0.98);
+    }
+
+    .profile-photo::after {
+      content: "PROFILE";
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 5px 7px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: rgba(247, 243, 234, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .profile-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .profile-tag {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      padding: 7px 10px;
+      font-size: 11px;
+      color: #4e4a44;
+      white-space: nowrap;
+    }
+
+    .profile-note {
+      border-left: 1px solid var(--line-strong);
+      padding-left: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .about-panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+
+    .about-panel p,
+    .about-panel li {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 15px;
+    }
+
+    .about-panel ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .about-panel li {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-panel li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+
+    .resume-panel {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,250,242,0.66);
+      padding: 30px;
+      min-height: 260px;
+    }
+
+    .resume-section + .resume-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .resume-section h3 {
+      font-size: 28px;
+      letter-spacing: -0.05em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .timeline-date {
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .timeline-content h4 {
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .award-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .award-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #4e4a44;
+    }
+
+    .skills-page-layout {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .skill-intro-panel,
+    .skill-media-panel {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,250,242,0.66);
+      padding: 30px;
+    }
+
+    .skill-intro-panel h3,
+    .skill-media-panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+
+    .skill-list-simple {
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill-list-simple article {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .skill-list-simple h4 {
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+    }
+
+    .skill-list-simple p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .software-cloud {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .software-cloud span {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      padding: 7px 10px;
+      font-size: 11px;
+      color: #4e4a44;
+      white-space: nowrap;
+    }
+
+    .media-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .media-card {
+      position: relative;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(111,143,175,0.16), transparent 62%),
+        var(--paper-2);
+      overflow: hidden;
+    }
+
+    .media-card.tall {
+      min-height: 310px;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.94) contrast(0.98);
+    }
+
+    .media-card span {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 7px 9px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(247,243,234,0.82);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .skill-video-box {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 14px;
+    }
+
+    .skill-video-box video {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--line);
+      background: #ddd6c8;
+    }
+
+    .contact-card {
+      border: 1px solid var(--ink);
+      background: var(--panel);
+      padding: 42px;
+      max-width: 760px;
+    }
+
+    .contact-card h3 {
+      font-size: clamp(42px, 6vw, 86px);
+      line-height: 0.92;
+      letter-spacing: -0.07em;
+      margin-bottom: 28px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .contact-lines {
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-lines span {
+      display: block;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        height: auto;
+        min-height: 72px;
+        padding: 18px 22px;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 16px;
+      }
+
+      .home {
+        padding: 104px 22px 28px;
+        gap: 28px;
+      }
+
+      .hero-main,
+      .page-header,
+      .about-layout,
+      .profile-card,
+      .skills-page-layout,
+      .media-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo {
+        width: min(220px, 70vw);
+        height: 280px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hero-copy {
+        border-left: 0;
+        border-top: 1px solid var(--line-strong);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+
+      .key-nav,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .key-button {
+        border-right: 0;
+        border-bottom: 1px solid var(--ink);
+        min-height: 120px;
+      }
+
+      .key-button:last-child {
+        border-bottom: 0;
+      }
+
+      .content-page {
+        padding: 112px 22px 56px;
+      }
+
+      .project-body {
+        grid-template-columns: 1fr;
+      }
+
+      .tag-list {
+        justify-content: flex-start;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .logo span:last-child {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 58px;
+      }
+
+      .ticker-head {
+        gap: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .work-chip {
+        width: 230px;
+      }
+
+      .index-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <button class="logo" data-target="home" aria-label="Go to home page">
+        <span class="logo-mark"><span>DF</span></span>
+        <span>DING FEIFAN PORTFOLIO</span>
+      </button>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-link active" data-target="home">Home</button>
+        <button class="nav-link" data-target="works">Works</button>
+        <button class="nav-link" data-target="about">About</button>
+        <button class="nav-link" data-target="skills">Skills</button>
+        <button class="nav-link" data-target="contact">Contact</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="home">
+          <section class="work-ticker" aria-label="Selected works banner">
+            <div class="ticker-head">
+              <span>Selected Works / Design Archive</span>
+              <span>Hover to pause · Click to view</span>
+            </div>
+            <div class="ticker-track-wrap">
+              <div class="ticker-track">
+                <a class="work-chip" href="#" data-target="works">
+                  <div class="chip-thumb"><img src="assets/images/smart-pet-robot.jpg" alt="Smart Pet Robot project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>01</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Smart Pet Robot</div>
+                    <div class="chip-meta">Product System</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works">
+                  <div class="chip-thumb"><img src="assets/images/healing-space.jpg" alt="Emotional Healing Space project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>02</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Emotional Healing Space</div>
+                    <div class="chip-meta">Service Design</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works">
+                  <div class="chip-thumb"><img src="assets/images/dehumidifying-planter.jpg" alt="Dehumidifying Planter project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>03</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Dehumidifying Planter</div>
+                    <div class="chip-meta">Industrial Design</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works">
+                  <div class="chip-thumb"><img src="assets/images/brand-visual.jpg" alt="Brand Visual Design project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>04</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Brand Visual Design</div>
+                    <div class="chip-meta">Visual Campaign</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works">
+                  <div class="chip-thumb"><img src="assets/images/app-interaction.jpg" alt="App Interaction project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>05</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">App Interaction</div>
+                    <div class="chip-meta">UX / UI</div>
+                  </div>
+                </a>
+
+                <a class="work-chip" href="#" data-target="works" aria-hidden="true">
+                  <div class="chip-thumb"><img src="assets/images/smart-pet-robot.jpg" alt="Smart Pet Robot project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>01</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Smart Pet Robot</div>
+                    <div class="chip-meta">Product System</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works" aria-hidden="true">
+                  <div class="chip-thumb"><img src="assets/images/healing-space.jpg" alt="Emotional Healing Space project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>02</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Emotional Healing Space</div>
+                    <div class="chip-meta">Service Design</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works" aria-hidden="true">
+                  <div class="chip-thumb"><img src="assets/images/dehumidifying-planter.jpg" alt="Dehumidifying Planter project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>03</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Dehumidifying Planter</div>
+                    <div class="chip-meta">Industrial Design</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works" aria-hidden="true">
+                  <div class="chip-thumb"><img src="assets/images/brand-visual.jpg" alt="Brand Visual Design project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>04</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">Brand Visual Design</div>
+                    <div class="chip-meta">Visual Campaign</div>
+                  </div>
+                </a>
+                <a class="work-chip" href="#" data-target="works" aria-hidden="true">
+                  <div class="chip-thumb"><img src="assets/images/app-interaction.jpg" alt="App Interaction project thumbnail" onerror="this.remove(); this.parentElement.innerHTML='<span>05</span>'"></div>
+                  <div class="chip-info">
+                    <div class="chip-title">App Interaction</div>
+                    <div class="chip-meta">UX / UI</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="hero-main">
+            <svg class="sketch-doodle doodle-arrow" viewBox="0 0 120 80" aria-hidden="true">
+              <path d="M10 54 C32 20, 72 16, 98 35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <path d="M91 22 L101 36 L84 39" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="sketch-doodle doodle-star" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M39 8 L45 31 L69 30 L49 43 L57 66 L39 51 L20 66 L28 43 L10 30 L33 31 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M37 12 L43 31 L64 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>
+            </svg>
+            <svg class="sketch-doodle doodle-note" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M22 18 H75 L82 28 V80 H22 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M75 18 V30 H86" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="34" y1="42" x2="68" y2="42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="34" y1="56" x2="60" y2="56" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <div class="hero-title-wrap">
+              <div class="eyebrow">Portfolio Index / 2026</div>
+              <h1 class="hero-title">
+                <span>DING FEIFAN</span>
+                <span>PORTFOLIO</span>
+              </h1>
+            </div>
+            <aside class="hero-copy">
+              <div>
+                <div class="role">Industrial Design → Product Manager</div>
+                <p class="intro">I explore products through user needs, system thinking and visual storytelling.</p>
+                <p class="intro-cn">从工业设计出发，关注产品需求、功能逻辑、交互体验与视觉表达。</p>
+              </div>
+              <div class="index-meta">
+                <div>
+                  <b>Focus</b>
+                  <p>Product system, UX flow, service scenario, visual presentation.</p>
+                </div>
+                <div>
+                  <b>Method</b>
+                  <p>Research, competitive analysis, journey mapping, AI-assisted visualization.</p>
+                </div>
+              </div>
+            </aside>
+          </section>
+
+          <section class="key-nav" aria-label="Keyboard style navigation">
+            <button class="key-button" data-target="about">
+              <span class="key-label">PROFILE</span>
+              <span class="key-desc">About my background</span>
+              <span class="key-index">01</span>
+            </button>
+            <button class="key-button" data-target="works">
+              <span class="key-label">WORKS</span>
+              <span class="key-desc">Selected design projects</span>
+              <span class="key-index">02</span>
+            </button>
+            <button class="key-button" data-target="skills">
+              <span class="key-label">SKILLS</span>
+              <span class="key-desc">Media, tools and making</span>
+              <span class="key-index">03</span>
+            </button>
+            <button class="key-button" data-target="contact">
+              <span class="key-label">CONTACT</span>
+              <span class="key-desc">Get in touch</span>
+              <span class="key-index">04</span>
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <section id="works" class="page content-page">
+        <header class="page-header">
+          <div>
+            <div class="page-no">Page 02 / Selected Works</div>
+            <h2 class="page-title">WORKS</h2>
+          </div>
+          <p class="page-lead">A structured archive of product design, service experience, interaction logic and AI-assisted visual presentation. Replace the placeholder blocks with real project images later.</p>
+        </header>
+
+        <div class="works-grid">
+          <article class="project-card">
+            <div class="project-image has-img"><img src="assets/images/smart-pet-robot-cover.jpg" alt="Smart Pet Robot project cover" onerror="this.remove(); this.parentElement.classList.remove('has-img')"><span>Project 01</span><span>System Design</span></div>
+            <div class="project-body">
+              <div>
+                <h3>Smart Pet Robot</h3>
+                <p>Integrated smart cat companion system combining a fixed resting base, mobile companion robot and remote app interaction.</p>
+              </div>
+              <div class="tag-list">
+                <span class="tag">Product System</span>
+                <span class="tag">UX Flow</span>
+                <span class="tag">AI Visual</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image has-img"><img src="assets/images/healing-space-cover.jpg" alt="Emotional Healing Space project cover" onerror="this.remove(); this.parentElement.classList.remove('has-img')"><span>Project 02</span><span>Service Design</span></div>
+            <div class="project-body">
+              <div>
+                <h3>Emotional Healing Space</h3>
+                <p>A cultural experience space translating Qiang embroidery into emotional relaxation, self-recognition and hands-on experience.</p>
+              </div>
+              <div class="tag-list">
+                <span class="tag">Service Design</span>
+                <span class="tag">Culture</span>
+                <span class="tag">Experience</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image has-img"><img src="assets/images/dehumidifying-planter-cover.jpg" alt="Dehumidifying Planter project cover" onerror="this.remove(); this.parentElement.classList.remove('has-img')"><span>Project 03</span><span>Industrial Design</span></div>
+            <div class="project-body">
+              <div>
+                <h3>Dehumidifying Planter</h3>
+                <p>A home product concept integrating plant display, moisture absorption and user-friendly maintenance into a calm domestic object.</p>
+              </div>
+              <div class="tag-list">
+                <span class="tag">Industrial Design</span>
+                <span class="tag">Structure</span>
+                <span class="tag">Home</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image has-img"><img src="assets/images/brand-visual-cover.jpg" alt="Brand Visual Design project cover" onerror="this.remove(); this.parentElement.classList.remove('has-img')"><span>Project 04</span><span>Visual Campaign</span></div>
+            <div class="project-body">
+              <div>
+                <h3>Brand Visual Design</h3>
+                <p>Poster and campaign explorations focusing on product storytelling, visual consistency and AI-assisted image iteration.</p>
+              </div>
+              <div class="tag-list">
+                <span class="tag">Poster</span>
+                <span class="tag">Brand</span>
+                <span class="tag">AI Tool</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="page content-page">
+        <header class="page-header">
+          <div>
+            <div class="page-no">Page 03 / Profile & Experience</div>
+            <h2 class="page-title">ABOUT</h2>
+          </div>
+          <p class="page-lead">A concise profile of my design background, project experience, internship experience, education and awards. The left profile module keeps a personal portrait, while the right side presents experience as a structured timeline.</p>
+        </header>
+
+        <div class="about-layout">
+          <article class="about-panel profile-card">
+            <div class="profile-photo">
+              <img src="assets/images/profile-photo.jpg" alt="Profile photo" onerror="this.remove();">
+            </div>
+
+            <div class="profile-text">
+              <div>
+                <h3>Profile</h3>
+                <p>我具备工业设计背景，关注产品从用户需求、功能定义、交互流程到视觉表达的完整过程。相比单一造型设计，我更希望通过系统化思维理解产品，建立从问题发现到方案落地的设计逻辑。</p>
+
+                <div class="profile-tags">
+                  <span class="profile-tag">Industrial Design</span>
+                  <span class="profile-tag">Product Thinking</span>
+                  <span class="profile-tag">UX Flow</span>
+                  <span class="profile-tag">AI Visualization</span>
+                </div>
+              </div>
+
+              <p class="profile-note">
+                Currently focusing on the transition from industrial design to product manager, with emphasis on user-centered product definition, interaction logic and visual storytelling.
+              </p>
+            </div>
+          </article>
+
+          <article class="resume-panel">
+            <section class="resume-section">
+              <h3>Experience</h3>
+              <div class="section-subtitle">项目 / 工作经验</div>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">2024 – Present</div>
+                  <div class="timeline-content">
+                    <h4>北川羌绣文化合作项目主要负责人</h4>
+                    <p>以学校工作室名义与伊环羌绣有限公司达成长期合作，作为学生团队主要负责人，统筹设计、沟通与落地执行。主导多轮文创产品设计并实现实际销售；独立完成企业网站界面设计；自学 UV 打印设备并用于文创产品定制化生产。</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">2025.07 – 2025.08</div>
+                  <div class="timeline-content">
+                    <h4>无锡奥锐广告传媒有限公司｜广告 3D 设计师实习生</h4>
+                    <p>参与机关单位内部文化空间建设项目，独立完成阅览室、读书角空间方案设计与三维效果图输出；负责室外美陈装置建模与场景搭建，方案获客户认可并落地；同步完成墙面文化广告设计，具备高效出图与跨部门协作能力。</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">2025.05 – 2025.07</div>
+                  <div class="timeline-content">
+                    <h4>四川青莲镇李白项目主要负责人</h4>
+                    <p>统筹太白仙茶包装设计，带领团队完成两款包装方案。过程中负责团队协调与外部沟通，确保设计方案与文旅合作方需求对齐，最终成功落地上市。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h3>Education</h3>
+              <div class="section-subtitle">教育经历</div>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">2023 – 2027</div>
+                  <div class="timeline-content">
+                    <h4>西南科技大学｜工业设计专业</h4>
+                    <p>主修课程包括产品设计系列课程、人机工程学、设计表达、设计美学、用户研究与服务设计，专业课成绩均分 95+。曾担任志愿者部门部长，多次牵头举办志愿活动；曾担任校党委学生记者，发布校党委公众号推文；多次负责学院活动宣传设计及大型活动 PPT 制作；参与西科附小课外课程策划与授课。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h3>Awards</h3>
+              <div class="section-subtitle">获奖经历</div>
+              <div class="award-list">
+                <span class="award-pill">四川省工业设计大赛二等奖</span>
+                <span class="award-pill">四川省工业设计大赛三等奖</span>
+                <span class="award-pill">未来设计师四川赛区三等奖</span>
+                <span class="award-pill">大学生创新创业大赛省级金奖</span>
+                <span class="award-pill">大学生创新创业大赛省级银奖</span>
+                <span class="award-pill">大学生智能机器人创新大赛省奖两项</span>
+              </div>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="page content-page">
+        <header class="page-header">
+          <div>
+            <div class="page-no">Page 04 / Skill Showcase</div>
+            <h2 class="page-title">SKILLS</h2>
+          </div>
+          <p class="page-lead">A practical skill showcase covering software, AIGC visual creation, product rendering, physical making, hand sketching and video presentation.</p>
+        </header>
+
+        <div class="skills-page-layout">
+          <article class="skill-intro-panel">
+            <h3>Skill</h3>
+
+            <div class="skill-list-simple">
+              <article>
+                <h4>软件掌握</h4>
+                <p>熟悉平面视觉、三维建模、产品渲染、交互原型与动态视觉表达相关工具，能够根据不同项目需求完成从概念到展示的设计输出。</p>
+              </article>
+
+              <article>
+                <h4>AIGC 视觉表达</h4>
+                <p>能够使用 AIGC 工具辅助海报生成、产品概念图、场景图、作品集视觉包装与视频分镜探索，提高概念表达和方案迭代效率。</p>
+              </article>
+
+              <article>
+                <h4>实物制作能力</h4>
+                <p>具备文创产品打样、UV 打印设备操作、材料理解、模型制作与实物拍摄能力，能够推进设计从图面表达走向落地验证。</p>
+              </article>
+
+              <article>
+                <h4>手绘与设计表达</h4>
+                <p>具备产品草图、方案推导图、结构说明图与视觉标注能力，可用于前期概念发散、方案沟通与作品集表达。</p>
+              </article>
+
+              <article>
+                <h4>擅长方向</h4>
+                <p>从设计到落地的管理、跨职能团队统筹、甲方需求沟通与转化、实体产品开发、空间与视觉体验设计、多项目并行管理。</p>
+              </article>
+            </div>
+
+            <div class="software-cloud">
+              <span>Adobe Photoshop</span>
+              <span>Adobe Illustrator</span>
+              <span>Adobe After Effects</span>
+              <span>TouchDesigner</span>
+              <span>Rhino</span>
+              <span>Figma</span>
+              <span>KeyShot</span>
+              <span>Framer</span>
+            </div>
+          </article>
+
+          <article class="skill-media-panel">
+            <h3>Media Evidence</h3>
+
+            <div class="media-gallery">
+              <div class="media-card tall">
+                <img src="assets/images/skill-poster.jpg" alt="AIGC poster work" onerror="this.remove();">
+                <span>AIGC Poster</span>
+              </div>
+
+              <div class="media-card tall">
+                <img src="assets/images/skill-product.jpg" alt="AIGC product visualization" onerror="this.remove();">
+                <span>Product Visual</span>
+              </div>
+
+              <div class="media-card">
+                <img src="assets/images/skill-making.jpg" alt="Physical making work" onerror="this.remove();">
+                <span>Making</span>
+              </div>
+
+              <div class="media-card">
+                <img src="assets/images/skill-sketch.jpg" alt="Hand sketch work" onerror="this.remove();">
+                <span>Sketch</span>
+              </div>
+            </div>
+
+            <div class="skill-video-box">
+              <h3>AIGC Video</h3>
+              <video controls muted playsinline poster="assets/images/skill-video-cover.jpg">
+                <source src="assets/videos/aigc-demo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="page content-page">
+        <header class="page-header">
+          <div>
+            <div class="page-no">Page 05 / Contact</div>
+            <h2 class="page-title">CONTACT</h2>
+          </div>
+          <p class="page-lead">A minimal contact page for email, resume download and social links. Replace the placeholder information with your real contact details before submission.</p>
+        </header>
+        <div class="contact-card">
+          <h3>Let’s create something together.</h3>
+          <p>For product design, UX, portfolio review or collaboration opportunities, please contact me through the following information.</p>
+          <div class="contact-lines">
+            <span>Email: 2423922162@qq.com</span>
+            <span>Phone / WeChat: 18151537663</span>
+            <span>Resume: <a href="assets/files/resume.pdf" download>Download PDF</a></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const navButtons = document.querySelectorAll('[data-target]');
+    const topNavLinks = document.querySelectorAll('.nav-link');
+
+    function setActivePage(target) {
+      pages.forEach(page => {
+        page.classList.toggle('active', page.id === target);
+      });
+      topNavLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === target);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', event => {
+        const target = button.dataset.target;
+        if (!target) return;
+        event.preventDefault();
+        setActivePage(target);
+      });
+    });
+  </script>
+</body>
+</html>
